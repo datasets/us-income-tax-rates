@@ -1,0 +1,11 @@
+year,lowest_rate,lowest_up_to,highest_rate,highest_over,standard_deduction_single,standard_deduction_married,document,url
+2018,10,19050,37,600000,12000,24000,Rev. Proc. 2018-18,https://www.irs.gov/irb/2018-10_IRB
+2019,10,19400,37,612350,12200,24400,Rev. Proc. 2018-57,https://www.irs.gov/pub/irs-drop/rp-18-57.pdf
+2020,10,19750,37,622050,12400,24800,Rev. Proc. 2019-44,https://www.irs.gov/pub/irs-drop/rp-19-44.pdf
+2021,10,19900,37,628300,12550,25100,Rev. Proc. 2020-45,https://www.irs.gov/pub/irs-drop/rp-20-45.pdf
+2022,10,20550,37,647850,12950,25900,Rev. Proc. 2021-45,https://www.irs.gov/pub/irs-drop/rp-21-45.pdf
+2023,10,22000,37,693750,13850,27700,Rev. Proc. 2022-38,https://www.irs.gov/pub/irs-drop/rp-22-38.pdf
+2024,10,23200,37,731200,14600,29200,Rev. Proc. 2023-34,https://www.irs.gov/pub/irs-drop/rp-23-34.pdf
+2025,10,23850,37,751600,15750,31500,Rev. Proc. 2024-40; standard deduction from Rev. Proc. 2025-32,https://www.irs.gov/pub/irs-drop/rp-24-40.pdf
+2026,10,24800,37,768700,16100,32200,Rev. Proc. 2025-32,https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+2027,10,25600,37,793650,16600,33200,Rev. Proc. 2026-35,https://www.irs.gov/pub/irs-drop/rp-26-35.pdf

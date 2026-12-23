@@ -1,0 +1,559 @@
+{
+  "name": "us-income-tax-rates",
+  "title": "US Federal Income Tax Rates Since 1913",
+  "description": "The lowest and highest US federal income tax rates, the incomes they apply to and personal exemptions, for every year since 1913. The top rate peaked at 94% in 1944 and 1945. It is now 37%.",
+  "keywords": [
+    "us income tax rates",
+    "historical income tax rates",
+    "top marginal tax rate",
+    "tax brackets",
+    "federal income tax",
+    "personal exemption",
+    "standard deduction",
+    "IRS"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.usa.gov/government-copyright",
+      "title": "US government work, public domain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Internal Revenue Service, Statistics of Income, Historical Table 23",
+      "path": "https://www.irs.gov/statistics/soi-tax-stats-historical-table-23"
+    },
+    {
+      "title": "US Internal Revenue Service, yearly inflation notices (revenue procedures) for tax years 2018 to 2027",
+      "path": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, consumer price index CPI-U, from FRED",
+      "path": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-23"
+  },
+  "resources": [
+    {
+      "path": "data/us-income-tax-rates.csv",
+      "name": "rates",
+      "title": "Lowest and highest rates, the incomes they apply to, and exemptions, by tax year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Tax year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "applies_to",
+            "type": "string",
+            "description": "Whose rates and incomes the row shows. Until 1947 one set covered everyone. From 1948 it is married couples filing jointly.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "everyone",
+                "married couples filing jointly"
+              ]
+            }
+          },
+          {
+            "name": "lowest_rate_pct",
+            "type": "number",
+            "description": "Lowest rate above zero, as a percentage of taxable income.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "lowest_rate_up_to_usd",
+            "type": "integer",
+            "description": "Taxable income up to which the lowest rate applies, in dollars of the time.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "highest_rate_pct",
+            "type": "number",
+            "description": "Highest bracket rate. It applies only to the part of taxable income above the next column.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "highest_rate_over_usd",
+            "type": "integer",
+            "description": "Taxable income above which the highest rate applies, in dollars of the time.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "highest_rate_over_2026_usd",
+            "type": "integer",
+            "description": "The same income in 2026 prices, adjusted with the consumer price index and rounded to $100. Blank for 2027.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "exemption_single_usd",
+            "type": "integer",
+            "description": "Personal exemption for a single person, in dollars of the time. Blank from 2018, when there is none.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "exemption_married_usd",
+            "type": "integer",
+            "description": "Personal exemptions for a married couple together, in dollars of the time. Blank from 2018.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "exemption_dependent_usd",
+            "type": "integer",
+            "description": "Exemption for each dependent, in dollars of the time. Blank for 1913 to 1916 and from 2018.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "exemption_single_2026_usd",
+            "type": "integer",
+            "description": "A single person's exemption in 2026 prices, rounded to $100.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "standard_deduction_single_usd",
+            "type": "integer",
+            "description": "Standard deduction for a single person, from 2018. Blank before then because the IRS table doesn't include it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "standard_deduction_married_usd",
+            "type": "integer",
+            "description": "Standard deduction for a married couple filing jointly, from 2018. Blank before then.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "What the year's figures include or leave out: surcharges, credits, limits on the tax, and corrections. Blank if there is nothing to add."
+          },
+          {
+            "name": "irs_footnotes",
+            "type": "string",
+            "description": "Numbers of the IRS table's own footnotes for the row. The full text is in archive/irs-footnotes.csv."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Where the row's figures come from.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "highest-and-lowest-rate",
+      "title": "The top US income tax rate peaked at 94% in 1944 and 1945. It is now 37%",
+      "description": "Federal income tax rates from 1913 to 2027. The top rate applies only to income above a set amount, so it isn't the rate high earners paid on all their income. The lowest rate also peaked in 1944 and 1945, at 23%. From 1988 to 1990 part of some high earners' income was taxed at 33%, above the 28% shown.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "padding": {
+          "right": 95
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.highest_rate_pct)",
+            "as": "Highest"
+          },
+          {
+            "calculate": "toNumber(datum.lowest_rate_pct)",
+            "as": "Lowest"
+          },
+          {
+            "fold": [
+              "Highest",
+              "Lowest"
+            ],
+            "as": [
+              "which",
+              "v"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.which + ' ' + format(datum.v, '.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1913,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "values": [
+                1913,
+                1930,
+                1945,
+                1960,
+                1975,
+                1990,
+                2005,
+                2020
+              ],
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Tax rate on taxable income in the bracket, %",
+            "scale": {
+              "domainMin": 0,
+              "domainMax": 100
+            },
+            "axis": {
+              "tickCount": 5
+            }
+          },
+          "color": {
+            "field": "which",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Highest",
+                "Lowest"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "interpolate": "step-after",
+              "strokeWidth": 3
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.which === 'Highest' && datum.yr === 1945"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -9,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "value": "94% in 1944–45"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.which === 'Lowest' && datum.yr === 1945"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -9,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "value": "23%"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.which === 'Highest' && datum.yr === 1989"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "value": "28%"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "where-the-top-rate-starts",
+      "title": "In 1936 the top US tax rate began at about $120 million in today's money. In 2026 it begins at about $770,000",
+      "description": "The taxable income above which the highest rate applies, in 2026 prices, from 1913 to 2026. Up to 1947 one amount covered everyone. From 1948 the line shows married couples filing jointly. Each step up the scale is ten times the one below. The rate itself also changed: it was 79% in 1936 and is 37% in 2026.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "padding": {
+          "right": 80
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.highest_rate_over_2026_usd)",
+            "as": "v"
+          },
+          {
+            "filter": "datum.v > 0"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1913,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "values": [
+                1913,
+                1930,
+                1945,
+                1960,
+                1975,
+                1990,
+                2005,
+                2020
+              ],
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Income where the top rate starts, in 2026 dollars (log scale)",
+            "scale": {
+              "type": "log",
+              "domainMin": 30000,
+              "domainMax": 300000000,
+              "nice": false
+            },
+            "axis": {
+              "values": [
+                100000,
+                1000000,
+                10000000,
+                100000000
+              ],
+              "labelExpr": "datum.value >= 1000000 ? '$' + format(datum.value / 1000000, ',.0f') + 'm' : '$' + format(datum.value, ',.0f')"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "interpolate": "step-after",
+              "strokeWidth": 3,
+              "color": "#111827"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.last"
+              },
+              {
+                "calculate": "'$' + format(round(datum.v / 10000) * 10000, ',.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1938"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dy": -12
+            },
+            "encoding": {
+              "text": {
+                "value": "$120 million, 1936"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1989"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dy": 17
+            },
+            "encoding": {
+              "text": {
+                "value": "$84,000, 1988"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1949"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": "normal",
+              "color": "#6b7280",
+              "dy": -14,
+              "align": "left"
+            },
+            "encoding": {
+              "text": {
+                "value": "From 1948: married couples"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "status": "structured"
+}

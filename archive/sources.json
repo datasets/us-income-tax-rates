@@ -1,0 +1,156 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "url": "https://www.irs.gov/pub/irs-soi/histab23.xls",
+      "bytes": 99840,
+      "sha256": "57aed4c02ac6c6dcd39d0fea18ca231ebe22085acedf098b3b993fb154399557",
+      "kept": "histab23.xls as served; irs-table-23.csv and irs-footnotes.csv made from it"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS",
+      "bytes": 25131,
+      "sha256": "f6db628852b6dc4cb4a7b5c881ccaba61f2ea12edbf7fb16df564b3017be4876",
+      "kept": "cpi.csv, as served"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ16/html/PLAW-107publ16.htm",
+      "bytes": 403827,
+      "sha256": "ba9e6412806b91cdbcbc1ca5131b1c0f3efa657000f17956412b18a4eb28d349",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/irb/2018-10_IRB",
+      "bytes": 445539,
+      "sha256": "f4977e4edfe21cbdbcbc86b33155807e3f9f7fc35d116186b35475977e778231",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-15-53.pdf",
+      "bytes": 86597,
+      "sha256": "0b5ec204773e63f1d9581d97cccd346788ac28367cf68ab239c3aa211624a106",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-16-55.pdf",
+      "bytes": 190598,
+      "sha256": "d3bfcdd4182b3ed4ebd7a65f35ed921ee6b813ac2310e9be3806175e97e4c721",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-18-57.pdf",
+      "bytes": 126202,
+      "sha256": "179b2103dc52faf16c609ace65abf780ebe84c9c00d229d9c854c83f6bd48892",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-19-44.pdf",
+      "bytes": 102884,
+      "sha256": "4128892f6a94ff00a911a1a8eaf1a898be68a21c57c34c36e030b5326600efc3",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-20-45.pdf",
+      "bytes": 200661,
+      "sha256": "12cfb00115b86e3bb97937f1a5fc340cf98c0d61b7508c800b9a3a4674aac52d",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-21-45.pdf",
+      "bytes": 196541,
+      "sha256": "405535647b6287103f5392258d4342cdb70535bf07ff05d89eebc71768083627",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-22-38.pdf",
+      "bytes": 240315,
+      "sha256": "6c20f8a6c9a3bdf4251fcf50dbf2e2382abc8cbeb1e5e2d3eecdc38b2cbf6bbf",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf",
+      "bytes": 255987,
+      "sha256": "544ba41c7ba64f77da521e0d174a7b7394dc72b5c7c73d10adb19952d5aaae57",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+      "bytes": 249076,
+      "sha256": "4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "bytes": 260406,
+      "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "bytes": 216025,
+      "sha256": "87b383c6ce6e616fd006a61f5eed46fe67099b9c23fb1e1c42ff5359474513b8",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1977.pdf",
+      "bytes": 7535539,
+      "sha256": "4725d6625a428ff6c66580e1a886a6f073deaacc1c93ee326c628b1d8ad7999c",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1978.pdf",
+      "bytes": 7057357,
+      "sha256": "4b370b74265d22b58b126c0ef8eabc04c3e4a0436743f4029dc6e4ea3c7ece6d",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1979.pdf",
+      "bytes": 7585149,
+      "sha256": "024afe6404dc89b9def59953b5be15f13d3382563d55fd0bcabd4abfaadfde37",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1980.pdf",
+      "bytes": 7880685,
+      "sha256": "3be82adffbe72e9578527b37ad0ef9a7f44e7dfccb676cdba73189bcedd6d65b",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1981.pdf",
+      "bytes": 6969372,
+      "sha256": "59e4513ec647a48dc293da1a21fcd6a0f1a47de521ac93cf4655b39f36e15688",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1982.pdf",
+      "bytes": 6649664,
+      "sha256": "9b394fbe2500c74d9f352c1a78b6045ff0fc310b8eab2f4dad8c75101e1f5b29",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1983.pdf",
+      "bytes": 7292815,
+      "sha256": "1e5cc792eb25a8a3f417bc945bf681ecb91e7339aee9722d6f0126c003c7a16f",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1984.pdf",
+      "bytes": 7726146,
+      "sha256": "967fdb81e099d4bdb0e6f32be361723782ee5053a8b1f3375ae9b2dabbc48867",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1985.pdf",
+      "bytes": 4293993,
+      "sha256": "84839e690f39800618d0994f94aa4ba96b753ca9ffadeb40aea563328518faf5",
+      "kept": "hash only"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1040--1986.pdf",
+      "bytes": 8401945,
+      "sha256": "b5715f9acdf769f868153568ba728421aa8683f4311c98463b53747a6a549612",
+      "kept": "hash only"
+    }
+  ]
+}
