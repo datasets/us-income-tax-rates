@@ -1,5 +1,5 @@
 year,applies_to,lowest_rate_pct,lowest_rate_up_to_usd,highest_rate_pct,highest_rate_over_usd,highest_rate_over_2026_usd,exemption_single_usd,exemption_married_usd,exemption_dependent_usd,exemption_single_2026_usd,standard_deduction_single_usd,standard_deduction_married_usd,notes,irs_footnotes,source
-1913,everyone,1,20000,7,500000,16849900,3000,4000,,101100,,,,,IRS Historical Table 23
+1913,everyone,1,20000,7,500000,16849900,3000,4000,,101100,,,"The tax began on 1 March 1913. The 1913 tax form gave smaller exemptions for that year: $2,500 for a single person and $3,333.33 for a couple.",,IRS Historical Table 23
 1914,everyone,1,20000,7,500000,16625600,3000,4000,,99800,,,,,IRS Historical Table 23
 1915,everyone,1,20000,7,500000,16474900,3000,4000,,98800,,,,,IRS Historical Table 23
 1916,everyone,2,20000,15,2000000,61206700,3000,4000,,91800,,,,,IRS Historical Table 23
@@ -28,8 +28,8 @@ year,applies_to,lowest_rate_pct,lowest_rate_up_to_usd,highest_rate_pct,highest_r
 1939,everyone,4,4000,79,5000000,119736400,1000,2500,400,23900,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further.",9,IRS Historical Table 23
 1940,everyone,4.4,4000,81.1,5000000,118881600,800,2000,400,19000,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further. Both rates include a defense tax of 10% of the tax due, with a limit that kept it smaller at the top.",9 10,IRS Historical Table 23
 1941,everyone,10,2000,81,5000000,113095700,750,1500,400,17000,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further.",9,IRS Historical Table 23
-1942,everyone,19,2000,88,200000,4078400,500,1200,350,10200,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further. Leaves out the wartime victory tax, which the IRS table dates to 1942-1943.",9,IRS Historical Table 23
-1943,everyone,19,2000,88,200000,3848600,500,1200,350,9600,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further. Leaves out the wartime victory tax, which the IRS table dates to 1942-1943.",9,IRS Historical Table 23
+1942,everyone,19,2000,88,200000,4078400,500,1200,350,10200,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further.",9,IRS Historical Table 23
+1943,everyone,19,2000,88,200000,3848600,500,1200,350,9600,,,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further. Leaves out the wartime victory tax.",9,IRS Historical Table 23
 1944,everyone,23,2000,94,200000,3786600,500,1000,500,9500,,,"Total tax could not be more than 90% of net income. The exemptions are for the surtax; the basic normal tax had a smaller one, of $500 a return plus up to $500 of a spouse's earnings.",11 12,IRS Historical Table 23
 1945,everyone,23,2000,94,200000,3702500,500,1000,500,9300,,,"Total tax could not be more than 90% of net income. The exemptions are for the surtax; the basic normal tax had a smaller one, of $500 a return plus up to $500 of a spouse's earnings.",11 12,IRS Historical Table 23
 1946,everyone,19,2000,86.45,200000,3413200,500,1000,500,8500,,,Both rates are after a 5% cut in tax. Before it they were 20% and 91%. Total tax could not be more than 85.5% of net income.,13,IRS Historical Table 23

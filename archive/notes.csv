@@ -1,4 +1,5 @@
 from,to,note
+1913,1913,"The tax began on 1 March 1913. The 1913 tax form gave smaller exemptions for that year: $2,500 for a single person and $3,333.33 for a couple."
 1917,1917,Leaves out the war excess profits tax.
 1921,1923,"A couple's exemption was $2,000 if their net income was over $5,000."
 1923,1923,Both rates are after a 25% cut in tax. Before it they were 4% and 58%.
@@ -8,7 +9,7 @@ from,to,note
 1930,1931,The lowest rate is after a 25% credit for earned income. Before it the rate was 1.5%.
 1934,1943,"The lowest rate leaves out a deduction for earned income, which cut the tax a little further."
 1940,1940,"Both rates include a defense tax of 10% of the tax due, with a limit that kept it smaller at the top."
-1942,1943,"Leaves out the wartime victory tax, which the IRS table dates to 1942-1943."
+1943,1943,Leaves out the wartime victory tax.
 1944,1945,"Total tax could not be more than 90% of net income. The exemptions are for the surtax; the basic normal tax had a smaller one, of $500 a return plus up to $500 of a spouse's earnings."
 1946,1947,Both rates are after a 5% cut in tax. Before it they were 20% and 91%. Total tax could not be more than 85.5% of net income.
 1948,1949,Both rates are after cuts in tax of 17% at the bottom and 9.75% at the top. Before them they were 20% and 91%. Total tax could not be more than 77% of net income.
